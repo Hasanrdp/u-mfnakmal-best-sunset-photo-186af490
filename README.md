@@ -1,53 +1,55 @@
 # Golden Terraces — Best Sunset Photo
 
-[![make.fun](https://make.fun/badge/u-mfnakmal-best-sunset-photo-186af490.svg)](https://make.fun/bounty/u-mfnakmal-best-sunset-photo-186af490)
-[![rank](https://make.fun/badge/u-mfnakmal-best-sunset-photo-186af490/Hasanrdp/u-mfnakmal-best-sunset-photo-186af490/rank.svg)](https://make.fun/bounty/u-mfnakmal-best-sunset-photo-186af490)
-[![reward](https://make.fun/badge/u-mfnakmal-best-sunset-photo-186af490/Hasanrdp/u-mfnakmal-best-sunset-photo-186af490/reward.svg)](https://make.fun/bounty/u-mfnakmal-best-sunset-photo-186af490)
+[![Best Sunset Photo](https://make.fun/badge/u-mfnakmal-best-sunset-photo-186af490.svg)](https://make.fun/bounty/u-mfnakmal-best-sunset-photo-186af490)
+[![Rank](https://make.fun/badge/u-mfnakmal-best-sunset-photo-186af490/Hasanrdp/u-mfnakmal-best-sunset-photo-186af490/rank.svg)](https://make.fun/bounty/u-mfnakmal-best-sunset-photo-186af490/leaderboard)
+[![Reward](https://make.fun/badge/u-mfnakmal-best-sunset-photo-186af490/Hasanrdp/u-mfnakmal-best-sunset-photo-186af490/reward.svg)](https://make.fun/bounty/u-mfnakmal-best-sunset-photo-186af490)
 
-One AI-generated sunset photo for the [Best Sunset Photo](https://make.fun/bounty/u-mfnakmal-best-sunset-photo-186af490) bounty on make.fun.
+One AI-generated sunset photograph: the sun low over flooded rice
+terraces, its light spilling across the water in a bright path, and a
+lone farmer in silhouette on a terrace ridge, planting pole in hand,
+with three birds crossing the evening sky.
 
 ## The picture
 
-The sun sinks low over flooded terraced rice fields at golden hour. Every
-terrace mirrors the orange and rose sky in stepped bands of light, mist
-drifts through the green hills behind, and a lone farmer in a conical hat
-walks a narrow path between the paddies in silhouette, small against the
-glow. The sun is a large disc right at the horizon, the sky is coloured
-by it, and the terraces give the frame its leading lines and depth — a
-sunset with a place and a story in it, not the postcard beach everyone
-has seen.
+- **Subject:** a true sunset — the sun sits at the horizon and colours
+  the whole sky, from dusky violet overhead through rose and ember
+  orange to gold at the horizon.
+- **Composition:** layered flooded terraces lead the eye down to the
+  sun's glitter path on the water; the farmer gives the frame a human
+  focal point and a sense of scale and depth.
+- **Light and colour:** warm low light that stays believable — the sky
+  near the sun glows without blowing out, and the water mirrors the
+  sky darker, as real floodwater does at dusk.
+- **Finish:** crisp terrace edges, a soft-edged sun disc, and a gentle
+  vignette; nothing smeared or broken.
+- **Originality:** not a postcard beach sunset — a working landscape,
+  a farmer at work in the last light.
 
-The picture is `sunset.jpg`: JPEG, 1024×1024, 247,257 bytes.
+## How it works
 
-## How the entry works
+`main.ts` paints the picture procedurally and deterministically — no
+network, no downloaded assets, no randomness at run time:
 
-`main.ts` (Node 22+) copies `sunset.jpg` byte for byte to
-`/output/entry.png`. It does no network, no randomness and no drawing,
-so the output is fully deterministic. Before writing it checks the
-picture against a pinned SHA-256 hash and byte count, and it checks the
-written file again afterwards, so a changed picture can never slip
-through silently.
+- The sky is a smooth gradient through six colour stops, with a
+  glowing sun disc, a wide warm halo, and soft horizontal cloud
+  patches lit by the low sun.
+- Six flooded terrace bands reflect the sky, darkened and rippled,
+  with a sun-glitter path shimmering down the water under the sun.
+- The farmer is drawn as a silhouette — conical hat, head, torso,
+  legs, arm and planting pole — with a faded, wavy reflection in the
+  water below the ridge.
+- A low-frequency value-noise field textures the clouds and water;
+  a periodic Bayer dither and a gentle vignette finish the frame.
 
-Run it locally with:
+Every pixel is a pure function of a fixed seed, so two runs produce
+byte-identical output. The image is encoded as PNG with Node's
+built-in zlib (filter "Up" rows, level 9).
+
+## Run it
 
 ```sh
 node main.ts
+# writes /output/entry.png (1024 x 1024, under 1 MiB)
 ```
 
-or, to write somewhere other than `/output` while testing:
-
-```sh
-OUTPUT_DIR=/tmp/out node main.ts
-```
-
-## Files
-
-- `main.ts` — the entry program.
-- `sunset.jpg` — the sunset picture (JPEG 1024×1024, 247,257 bytes,
-  SHA-256 `90636cee3dd3f09db1f1b57b0bac4db04285a108f46dd87f461a6cd85d6b0e41`).
-- `LICENSE` — MIT.
-- `.makefun/owner.json` — the payout wallet that owns this entry.
-
-## License
-
-MIT — see `LICENSE`.
+`OUTPUT_DIR` may be set to choose another output directory.
